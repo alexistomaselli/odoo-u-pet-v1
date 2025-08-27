@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Template para ocultar campos específicos en el checkout -->
+    <template id="checkout_hide_company_fields" inherit_id="website_sale.address" name="Hide Company Fields">
+        <!-- Ocultar campo Nombre de la empresa -->
+        <xpath expr="//input[@name='company_name']" position="attributes">
+            <attribute name="style">display: none !important;</attribute>
+        </xpath>
+        <xpath expr="//input[@name='company_name']/parent::div" position="attributes">
+            <attribute name="style">display: none !important;</attribute>
+        </xpath>
+        
+        <!-- Ocultar campo Responsabilidad AFIP -->
+        <xpath expr="//select[@name='l10n_ar_afip_responsibility_type_id']" position="attributes">
+            <attribute name="style">display: none !important;</attribute>
+        </xpath>
+        <xpath expr="//select[@name='l10n_ar_afip_responsibility_type_id']/parent::div" position="attributes">
+            <attribute name="style">display: none !important;</attribute>
+        </xpath>
+    </template>
+
+    <!-- Template alternativo para checkout -->
+    <template id="checkout_hide_company_fields_alt" inherit_id="website_sale.checkout" name="Hide Company Fields Alt">
+        <!-- Ocultar campo Nombre de la empresa -->
+        <xpath expr="//input[@name='company_name']" position="replace">
+            <!-- Campo removido -->
+        </xpath>
+        
+        <!-- Ocultar campo Responsabilidad AFIP -->
+        <xpath expr="//select[@name='l10n_ar_afip_responsibility_type_id']" position="replace">
+            <!-- Campo removido -->
+        </xpath>
+    </template>
+
+    <!-- Template para formulario de dirección -->
+    <template id="address_hide_company_fields" inherit_id="website_sale.address_form" name="Hide Company Fields in Address">
+        <!-- Ocultar campo Nombre de la empresa -->
+        <xpath expr="//input[@name='company_name']" position="attributes">
+            <attribute name="style">display: none !important;</attribute>
+        </xpath>
+        <xpath expr="//input[@name='company_name']/parent::div" position="attributes">
+            <attribute name="style">display: none !important;</attribute>
+        </xpath>
+        
+        <!-- Ocultar campo Responsabilidad AFIP -->
+        <xpath expr="//select[@name='l10n_ar_afip_responsibility_type_id']" position="attributes">
+            <attribute name="style">display: none !important;</attribute>
+        </xpath>
+        <xpath expr="//select[@name='l10n_ar_afip_responsibility_type_id']/parent::div" position="attributes">
+            <attribute name="style">display: none !important;</attribute>
+        </xpath>
+    </template>
+
+    <!-- Template genérico para ocultar campos en cualquier formulario de partner -->
+    <template id="partner_hide_company_fields" inherit_id="base.partner_address_form" name="Hide Company Fields in Partner">
+        <!-- Ocultar campo Nombre de la empresa -->
+        <xpath expr="//input[@name='company_name']" position="attributes">
+            <attribute name="style">display: none !important;</attribute>
+        </xpath>
+        
+        <!-- Ocultar campo Responsabilidad AFIP -->
+        <xpath expr="//select[@name='l10n_ar_afip_responsibility_type_id']" position="attributes">
+            <attribute name="style">display: none !important;</attribute>
+        </xpath>
+    </template>
+
+    <!-- CSS inline para asegurar que los campos se oculten -->
+    <template id="checkout_custom_css" inherit_id="website.layout" name="Custom Checkout CSS">
+        <xpath expr="//head" position="inside">
+            <style>
+                /* Ocultar campos específicos del checkout */
+                input[name="company_name"],
+                select[name="l10n_ar_afip_responsibility_type_id"],
+                .form-group:has(input[name="company_name"]),
+                .form-group:has(select[name="l10n_ar_afip_responsibility_type_id"]),
+                label[for="company_name"],
+                label[for="l10n_ar_afip_responsibility_type_id"] {
+                    display: none !important;
+                }
+                
+                /* Ocultar por texto de etiqueta */
+                label:contains("Nombre de la empresa"),
+                label:contains("Company Name"),
+                label:contains("Responsabilidad AFIP") {
+                    display: none !important;
+                }
+            </style>
+        </xpath>
+    </template>
+</odoo>

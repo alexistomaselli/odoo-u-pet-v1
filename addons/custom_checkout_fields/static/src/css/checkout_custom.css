@@ -1,0 +1,60 @@
+/* Ocultar campo "Nombre de la empresa" */
+.checkout_autoformat input[name="company_name"],
+.checkout_autoformat .form-group:has(input[name="company_name"]),
+.o_website_sale_checkout input[name="company_name"],
+.o_website_sale_checkout .form-group:has(input[name="company_name"]),
+.oe_website_sale input[name="company_name"],
+.oe_website_sale .form-group:has(input[name="company_name"]) {
+    display: none !important;
+}
+
+/* Ocultar campo "Responsabilidad AFIP" */
+.checkout_autoformat select[name="l10n_ar_afip_responsibility_type_id"],
+.checkout_autoformat .form-group:has(select[name="l10n_ar_afip_responsibility_type_id"]),
+.o_website_sale_checkout select[name="l10n_ar_afip_responsibility_type_id"],
+.o_website_sale_checkout .form-group:has(select[name="l10n_ar_afip_responsibility_type_id"]),
+.oe_website_sale select[name="l10n_ar_afip_responsibility_type_id"],
+.oe_website_sale .form-group:has(select[name="l10n_ar_afip_responsibility_type_id"]) {
+    display: none !important;
+}
+
+/* Alternativas para diferentes estructuras HTML */
+/* Ocultar por etiqueta de texto */
+.checkout_autoformat label:contains("Nombre de la empresa"),
+.checkout_autoformat label:contains("Company Name"),
+.checkout_autoformat label:contains("Responsabilidad AFIP"),
+.o_website_sale_checkout label:contains("Nombre de la empresa"),
+.o_website_sale_checkout label:contains("Company Name"),
+.o_website_sale_checkout label:contains("Responsabilidad AFIP"),
+.oe_website_sale label:contains("Nombre de la empresa"),
+.oe_website_sale label:contains("Company Name"),
+.oe_website_sale label:contains("Responsabilidad AFIP") {
+    display: none !important;
+}
+
+/* Ocultar el div padre que contiene estos campos */
+.checkout_autoformat .form-group:has(label:contains("Nombre de la empresa")),
+.checkout_autoformat .form-group:has(label:contains("Company Name")),
+.checkout_autoformat .form-group:has(label:contains("Responsabilidad AFIP")),
+.o_website_sale_checkout .form-group:has(label:contains("Nombre de la empresa")),
+.o_website_sale_checkout .form-group:has(label:contains("Company Name")),
+.o_website_sale_checkout .form-group:has(label:contains("Responsabilidad AFIP")),
+.oe_website_sale .form-group:has(label:contains("Nombre de la empresa")),
+.oe_website_sale .form-group:has(label:contains("Company Name")),
+.oe_website_sale .form-group:has(label:contains("Responsabilidad AFIP")) {
+    display: none !important;
+}
+
+/* Selectores más específicos para campos de partner */
+.o_website_sale .row .col-lg-6:has(input[name="company_name"]),
+.o_website_sale .row .col-lg-6:has(select[name="l10n_ar_afip_responsibility_type_id"]) {
+    display: none !important;
+}
+
+/* Para formularios de dirección */
+.address_form input[name="company_name"],
+.address_form select[name="l10n_ar_afip_responsibility_type_id"],
+.address_form .form-group:has(input[name="company_name"]),
+.address_form .form-group:has(select[name="l10n_ar_afip_responsibility_type_id"]) {
+    display: none !important;
+}
